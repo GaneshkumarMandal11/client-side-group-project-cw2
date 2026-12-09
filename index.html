@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let’s Go – Car and Bike Rental</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+
+<header class="nav" id="nav">
+  <div class="container nav-row">
+    <a class="brand" href="#top">Let’s Go</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#fleet">Fleet</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-brand" href="#search">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="container hero-grid">
+    <div>
+      <h1>Four wheels or two. <span class="hl">Pick up in minutes.</span></h1>
+      <p class="hero-lead">Rent a car for the weekend or a bike for the afternoon. No deposit on bikes, free cancellation up to 24 hours before.</p>
+      <div class="stats">
+        <div><strong>16</strong><span>vehicles</span></div>
+        <div><strong>6</strong><span>pick-up points</span></div>
+        <div><strong>4.8</strong><span>average rating</span></div>
+      </div>
+    </div>
+    <form class="card search" id="search" novalidate>
+      <h2>Find a vehicle</h2>
+      <div class="seg" role="radiogroup" aria-label="Vehicle type">
+        <input type="radio" name="type" id="t-all" value="all" checked><label for="t-all">All</label>
+        <input type="radio" name="type" id="t-car" value="car"><label for="t-car">Cars</label>
+        <input type="radio" name="type" id="t-bike" value="bike"><label for="t-bike">Bikes</label>
+      </div>
+      <div class="fields">
+        <div class="field full">
+          <label for="loc">Pick-up location</label>
+          <select id="loc"><option>Central Station</option><option>Airport Terminal</option><option>Riverside Hub</option><option>University Campus</option></select>
+        </div>
+        <div class="field"><label for="from">Pick-up date</label><input type="date" id="from"></div>
+        <div class="field"><label for="to">Return date</label><input type="date" id="to"></div>
+      </div>
+      <p class="err" id="date-err" role="alert"></p>
+      <button class="btn btn-brand btn-lg" type="submit">Show available vehicles</button>
+    </form>
+  </div>
+</section>
+
+<main>
+  <section class="section" id="fleet">
+    <div class="container">
+      <div class="fleet-head">
+        <div>
+          <h2 class="title">Our fleet</h2>
+          <p class="muted" id="result-note">Showing all vehicles</p>
+        </div>
+        <div class="chips" id="filters" role="group" aria-label="Filter fleet">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="car">Cars</button>
+          <button type="button" class="chip" data-filter="bike">Bikes</button>
+        </div>
+      </div>
+  
+      <div class="fleet-grid" id="fleet-grid">
+        <article class="vehicle" data-type="car" data-name="City Hatchback" data-rate="35" style="--c:#6c3bff">
+          <div class="art" data-file="images/city-hatchback.jpg">
+            <span class="tag">Car</span>
+          
+            <img src="images/city-hatchback.jpg"
+                 alt="City Hatchback"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>City Hatchback</h3>
+            <p class="specs">4 seats · Manual · Petrol</p>
+            <div class="bottom">
+              <div class="price">£35<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Electric Saloon" data-rate="65" style="--c:#ff5a5f">
+          <div class="art" data-file="images/electric-saloon.jpg">
+            <span class="tag">Car</span>
+            
+            <img src="images/electric-saloon.jpg"
+             alt="Electric Saloon"
+              loading="lazy" 
+              onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Electric Saloon</h3>
+            <p class="specs">5 seats · Automatic · Electric</p>
+            <div class="bottom">
+              <div class="price">£65<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Family SUV" data-rate="85" style="--c:#12b5a6">
+          <div class="art" data-file="images/family-suv.jpg">
+            <span class="tag">Car</span>
+           
+            <img src="images/family-suv.jpg"
+             alt="Family SUV" 
+             loading="lazy" 
+             onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Family SUV</h3>
+            <p class="specs">7 seats · Automatic · Hybrid</p>
+            <div class="bottom">
+              <div class="price">£80<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Convertible" data-rate="110" style="--c:#ff9f1c">
+          <div class="art" data-file="images/convertible.jpg">
+            <span class="tag">Car</span>
+           
+            <img src="images/convertible.jpg" alt="Convertible" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Convertible</h3>
+            <p class="specs">2 seats · Automatic · Petrol</p>
+            <div class="bottom">
+              <div class="price">£150<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Mini Electric" data-rate="45" style="--c:#6c3bff">
+          <div class="art" data-file="images/mini-electric.jpg">
+            <span class="tag">Car</span>
+         
+            <img src="images/mini-electric.jpg" alt="Mini Electric" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Mini Electric</h3>
+            <p class="specs">4 seats · Automatic · Electric</p>
+            <div class="bottom">
+              <div class="price">£65<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Compact SUV" data-rate="60" style="--c:#ff5a5f">
+          <div class="art" data-file="images/compact-suv.jpg">
+            <span class="tag">Car</span>
+
+            <img src="images/compact-suv.jpg" alt="Compact SUV" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Compact SUV</h3>
+            <p class="specs">5 seats · Manual · Diesel</p>
+            <div class="bottom">
+              <div class="price">£60<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Luxury Saloon" data-rate="130" style="--c:#12b5a6">
+          <div class="art" data-file="images/luxury-saloon.jpg">
+            <span class="tag">Car</span>
+           
+            <img src="images/luxury-saloon.jpg" alt="Luxury Saloon" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Luxury Saloon</h3>
+            <p class="specs">5 seats · Automatic · Hybrid</p>
+            <div class="bottom">
+              <div class="price">£130<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Sports Coupe" data-rate="150" style="--c:#ff9f1c">
+          <div class="art" data-file="images/sports-coupe.jpg">
+            <span class="tag">Car</span>
+            
+            <img src="images/sports-coupe.jpg" alt="Sports Coupe" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Sports Coupe</h3>
+            <p class="specs">2 seats · Automatic · Petrol</p>
+            <div class="bottom">
+              <div class="price">£150<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="People Carrier" data-rate="95" style="--c:#2f80ff">
+          <div class="art" data-file="images/people-carrier.jpg">
+            <span class="tag">Car</span>
+           
+            <img src="images/people-carrier.jpg" alt="People Carrier" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>People Carrier</h3>
+            <p class="specs">8 seats · Automatic · Diesel</p>
+            <div class="bottom">
+              <div class="price">£95<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Estate Wagon" data-rate="55" style="--c:#e5389b">
+          <div class="art" data-file="images/estate-wagon.jpg">
+            <span class="tag">Car</span>
+           
+            <img src="images/estate-wagon.jpg" alt="Estate Wagon" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Estate Wagon</h3>
+            <p class="specs">5 seats · Manual · Petrol</p>
+            <div class="bottom">
+              <div class="price">£55<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Pickup Truck" data-rate="90" style="--c:#22b35e">
+          <div class="art" data-file="images/pickup-truck.jpg">
+            <span class="tag">Car</span>
+          
+            <img src="images/pickup-truck.jpg" alt="Pickup Truck" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Pickup Truck</h3>
+            <p class="specs">5 seats · Automatic · Diesel</p>
+            <div class="bottom">
+              <div class="price">£90<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="car" data-name="Electric Hatchback" data-rate="58" style="--c:#f2a900">
+          <div class="art" data-file="images/electric-hatchback.jpg">
+            <span class="tag">Car</span>
+           
+            <img src="images/electric-hatchback.jpg" alt="Electric Hatchback" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Electric Hatchback</h3>
+            <p class="specs">5 seats · Automatic · Electric</p>
+            <div class="bottom">
+              <div class="price">£58<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="bike" data-name="City Bike" data-rate="12" style="--c:#2f80ff">
+          <div class="art" data-file="images/city-bike.jpg">
+            <span class="tag">Bike</span>
+           
+            <img src="images/city-bike.jpg" alt="City Bike" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>City Bike</h3>
+            <p class="specs">15-speed · Pedal</p>
+            <div class="bottom">
+              <div class="price">£12<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="bike" data-name="Electric Bike" data-rate="28" style="--c:#e5389b">
+          <div class="art" data-file="images/electric-bike.jpg">
+            <span class="tag">Bike</span>
+           
+            <img src="images/electric-bike.jpg" alt="Electric Bike" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Electric Bike</h3>
+            <p class="specs">Pedal assist · Electric</p>
+            <div class="bottom">
+              <div class="price">£30<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="bike" data-name="Mountain Bike" data-rate="20" style="--c:#22b35e">
+          <div class="art" data-file="images/mountain-bike.jpg">
+            <span class="tag">Bike</span>
+            
+            <img src="images/mountain-bike.jpg" alt="Mountain Bike" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Mountain Bike</h3>
+            <p class="specs">21-speed · Pedal</p>
+            <div class="bottom">
+              <div class="price">£20<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+        <article class="vehicle" data-type="bike" data-name="Road Bike" data-rate="24" style="--c:#f2a900">
+          <div class="art" data-file="images/road-bike.jpg">
+            <span class="tag">Bike</span>
+         
+            <img src="images/road-bike.jpg" alt="Road Bike" loading="lazy" onerror="this.parentElement.classList.add('empty')">
+          </div>
+          <div class="vbody">
+            <h3>Road Bike</h3>
+            <p class="specs">18-speed · Pedal</p>
+            <div class="bottom">
+              <div class="price">£15<small> / day</small></div>
+              <button class="btn btn-brand btn-sm" type="button">Book</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how">
+    <div class="container">
+      <h2 class="title light">How it works</h2>
+      <div class="steps">
+        <div class="step s1"><span>1</span><h3>Choose</h3><p>Pick a car or bike and your dates.</p></div>
+        <div class="step s2"><span>2</span><h3>Book</h3><p>Pay online in under two minutes.</p></div>
+        <div class="step s3"><span>3</span><h3>Ride</h3><p>Show your booking code at the pick-up point and go.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <h2 class="title">Questions? <span class="hl2">Ask away.</span></h2>
+        <p class="muted">Tell us what you need and we will reply within a working day.</p>
+        <p><strong>Phone</strong> 000 0000 0000</p>
+        <p><strong>Email</strong> hello@letsgo.example</p>
+      </div>
+      <form class="card contact" id="contact-form" novalidate>
+        <div class="fields">
+          <div class="field"><label for="c-name">Name</label><input id="c-name" autocomplete="name"><span class="err" id="c-name-err"></span></div>
+          <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" autocomplete="email"><span class="err" id="c-email-err"></span></div>
+          <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" rows="4"></textarea><span class="err" id="c-msg-err"></span></div>
+        </div>
+        <button class="btn btn-brand" type="submit">Send message</button>
+        <p class="ok" id="c-ok" role="status" hidden>Message sent. This is a demo, so nothing was actually delivered.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container foot-row"><span>© 2026 Let’s Go. Sample site.</span><span>Prices are examples only.</span></div>
+</footer>
+
+<dialog id="bookModal" aria-labelledby="bookTitle">
+  <form id="book-form" novalidate>
+    <div class="dlg-head">
+      <h2 id="bookTitle">Book vehicle</h2>
+      <button type="button" class="close" id="b-close" aria-label="Close">×</button>
+    </div>
+    <div class="dlg-body">
+      <div class="fields">
+        <div class="field"><label for="b-from">Pick-up</label><input type="date" id="b-from"></div>
+        <div class="field"><label for="b-to">Return</label><input type="date" id="b-to"></div>
+        <div class="field full"><label for="b-name">Full name</label><input id="b-name" autocomplete="name"><span class="err" id="b-name-err"></span></div>
+        <div class="field full"><label for="b-email">Email</label><input type="email" id="b-email" autocomplete="email"><span class="err" id="b-email-err"></span></div>
+      </div>
+      <div class="total"><span id="b-days">1 day</span><strong id="b-total">£0</strong></div>
+      <p class="err" id="b-err" role="alert"></p>
+      <p class="ok" id="b-ok" role="status" hidden></p>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-outline" id="b-cancel">Cancel</button>
+      <button type="submit" class="btn btn-brand">Confirm booking</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/script.js"></script>
+</body>
+</html>

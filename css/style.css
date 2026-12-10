@@ -99,6 +99,16 @@ input.bad,textarea.bad{border-color:var(--coral)}
 .art.empty img{display:none}
 .art.empty:after{content:"Add photo: " attr(data-file);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font-size:.85rem;font-weight:600;color:var(--c)}
 
+/* My bookings */
+#my-bookings{padding-top:0}
+.bk-list{display:grid;gap:14px;margin-bottom:16px}
+.bk-item{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border-radius:16px;padding:16px 20px;border-left:6px solid var(--teal);box-shadow:0 6px 20px rgba(60,40,140,.08)}
+.bk-item h3{font-size:1.1rem}
+.bk-item .specs{margin:2px 0 0}
+.bk-item.cancelled{border-left-color:#c9c4e6;opacity:.65}
+.badge{display:inline-block;vertical-align:middle;font-size:.7rem;font-weight:700;letter-spacing:0;background:#e4f8ee;color:#16683c;padding:3px 10px;border-radius:999px}
+.badge.off{background:#fde4e4;color:#b3261e}
+
 /* How it works */
 .how{background:linear-gradient(135deg,var(--navy),#2b1f6e);color:#fff}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}

@@ -16,6 +16,7 @@
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="#fleet">Fleet</a>
+      <a href="#my-bookings">My bookings</a>
       <a href="#how">How it works</a>
       <a href="#contact">Contact</a>
       <a class="btn btn-brand" href="#search">Book now</a>
@@ -325,6 +326,15 @@
     </div>
   </section>
 
+  <section class="section" id="my-bookings">
+    <div class="container">
+      <h2 class="title">My bookings</h2>
+      <p class="muted" id="bk-note"></p>
+      <div class="bk-list" id="bk-list"></div>
+      <button type="button" class="btn btn-outline btn-sm" id="bk-clear" hidden>Clear all bookings</button>
+    </div>
+  </section>
+
   <section class="section how" id="how">
     <div class="container">
       <h2 class="title light">How it works</h2>
@@ -368,6 +378,7 @@
       <button type="button" class="close" id="b-close" aria-label="Close">×</button>
     </div>
     <div class="dlg-body">
+      <p class="specs" id="b-loc"></p>
       <div class="fields">
         <div class="field"><label for="b-from">Pick-up</label><input type="date" id="b-from"></div>
         <div class="field"><label for="b-to">Return</label><input type="date" id="b-to"></div>
